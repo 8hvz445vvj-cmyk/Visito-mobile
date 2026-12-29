@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Vistio</string>
+    <string name="menu_home">Domů</string>
+    <string name="menu_search">Hledat</string>
+    <string name="menu_categories">Kategorie</string>
+    <string name="menu_favorites">Oblíbené</string>
+    <string name="menu_history">Historie</string>
+    <string name="menu_settings">Nastavení</string>
+    <string name="hero_text">Český televizní obsah na jednom místě. Vývojová verze: katalog a přehrávání zatím nejsou hotové.</string>
+    <string name="row_providers">Poskytovatelé</string>
+    <string name="row_categories">Kategorie</string>
+    <string name="category_films">Filmy</string>
+    <string name="category_series">Seriály</string>
+    <string name="category_entertainment">Zábava</string>
+    <string name="category_documentaries">Dokumenty</string>
+    <string name="in_progress">Připravuje se</string>
+    <string name="back_home">Zpět na domovskou obrazovku</string>
+    <string name="status_full">Plně funkční</string>
+    <string name="status_partial">Částečně funkční</string>
+    <string name="status_requires_permission">Vyžaduje souhlas</string>
+    <string name="status_unsupported">Nepodporováno</string>
+    <string name="provider_description">Stav: %1$s. Vistio zatím od služby %2$s nenačítá žádný obsah a nic z ní nepřehrává.</string>
+    <string name="section_description">Tato část se teprve připravuje.</string>
+    <string name="category_description">Obsah této kategorie přibude s katalogem (etapa 4).</string>
+    <string name="settings_description">Informace o aplikaci, stav služeb a diagnostika zařízení.</string>
+    <string name="about_title">O aplikaci</string>
+    <string name="about_version">Verze</string>
+    <string name="about_about">Popis</string>
+    <string name="about_text">Nezávislá aplikace. Není spojena s TV Nova, Prima ani Českou televizí.</string>
+    <string name="diagnostics_title">Diagnostika zařízení</string>
+    <string name="diag_model">Model</string>
+    <string name="diag_android">Android</string>
+    <string name="diag_ram">Paměť RAM</string>
+    <string name="diag_ram_value">celkem %1$d MB, volná %2$d MB</string>
+    <string name="diag_screen">Obrazovka</string>
+    <string name="diag_connection">Připojení</string>
+    <string name="connected">Připojeno</string>
+    <string name="disconnected">Nepřipojeno</string>
+    <string name="data_title">Místní data</string>
+    <string name="data_stored">Uložená data</string>
+    <string name="data_none">Aplikace zatím nic neukládá.</string>
+</resources>
