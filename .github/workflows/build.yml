@@ -1,0 +1,73 @@
+name: Vistio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vistio
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Rozbalit vistio.zip (pokud je nahraný)
+        run: |
+          if [ -f vistio.zip ]; then
+            rm -rf app ui domain data providers gradle
+            unzip -q -o vistio.zip -x '.github/*'
+            rm vistio.zip
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Rozbalení zdrojových souborů"
+            git push
+          fi
+          test -f settings.gradle.kts || { echo "::error::V repozitáři chybí projekt. Nahrajte vistio.zip."; exit 1; }
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+
+      - name: Testy
+        run: |
+          chmod +x gradlew
+          ./gradlew :domain:test :data:test :app:testDebugUnitTest
+
+      - name: Sestavit APK
+        env:
+          VISTIO_BUILD: ${{ github.run_number }}
+        run: |
+          ./gradlew :app:assembleRelease
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk dist/Vistio.apk
+
+      - name: Uložit APK jako artefakt
+        uses: actions/upload-artifact@v7
+        with:
+          name: Vistio-APK
+          path: dist/Vistio.apk
+          if-no-files-found: error
+
+      - name: Zveřejnit APK jako Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${{ github.run_number }}" dist/Vistio.apk \
+            --target "$(git rev-parse HEAD)" \
+            --title "Vistio 0.2.${{ github.run_number }}" \
+            --notes "Vývojové sestavení. Katalog a přehrávání zatím nejsou hotové." \
+            --latest
